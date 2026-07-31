@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Print one random engineering fortune."""
+"""Print random engineering fortunes."""
 
+import argparse
 import random
 
 FORTUNES = [
@@ -16,7 +17,18 @@ FORTUNES = [
 
 
 def main() -> None:
-    print(random.choice(FORTUNES))
+    parser = argparse.ArgumentParser(description="Print random engineering fortunes.")
+    parser.add_argument(
+        "--count",
+        type=int,
+        default=1,
+        help="number of distinct fortunes to print (capped at %d)" % len(FORTUNES),
+    )
+    args = parser.parse_args()
+
+    count = max(1, min(args.count, len(FORTUNES)))
+    for fortune in random.sample(FORTUNES, count):
+        print(fortune)
 
 
 if __name__ == "__main__":
